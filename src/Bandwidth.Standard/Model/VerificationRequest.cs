@@ -56,14 +56,14 @@ namespace Bandwidth.Standard.Model
         /// <param name="businessContact">businessContact (required).</param>
         /// <param name="messageVolume">Estimated monthly volume of messages from the toll-free number. (required).</param>
         /// <param name="phoneNumbers">phoneNumbers (required).</param>
-        /// <param name="useCase">The category of the use case. (required).</param>
+        /// <param name="useCase">The category of the use case. Must be a single value that exactly matches one of the values returned by &#x60;GET /tollFreeVerification/useCases&#x60;. Starting February 2, 2027, requests with a value that is not on that list will be rejected. (required).</param>
         /// <param name="useCaseSummary">A general idea of the use case and customer. (required).</param>
         /// <param name="productionMessageContent">Example of message content. (required).</param>
         /// <param name="optInWorkflow">optInWorkflow (required).</param>
         /// <param name="additionalInformation">Any additional information..</param>
         /// <param name="isvReseller">ISV name..</param>
-        /// <param name="privacyPolicyUrl">The Toll-Free Verification request privacy policy URL..</param>
-        /// <param name="termsAndConditionsUrl">The Toll-Free Verification request terms and conditions policy URL..</param>
+        /// <param name="privacyPolicyUrl">The Toll-Free Verification request privacy policy URL. This field will become required in February 2027..</param>
+        /// <param name="termsAndConditionsUrl">The Toll-Free Verification request terms and conditions policy URL. This field will become required in February 2027..</param>
         /// <param name="businessDba">The company &#39;Doing Business As&#39;..</param>
         /// <param name="businessRegistrationNumber">Government-issued business identifying number.  **As of October 19th, 2026 this field is required when &#x60;businessEntityType&#x60; is _not_ &#x60;SOLE_PROPRIETOR&#x60;. If this field is provided, &#x60;businessRegistrationType&#x60; and &#x60;businessRegistrationIssuingCountry&#x60; are also required.** .</param>
         /// <param name="businessRegistrationType">businessRegistrationType.</param>
@@ -158,9 +158,9 @@ namespace Bandwidth.Standard.Model
         public List<string> PhoneNumbers { get; set; }
 
         /// <summary>
-        /// The category of the use case.
+        /// The category of the use case. Must be a single value that exactly matches one of the values returned by &#x60;GET /tollFreeVerification/useCases&#x60;. Starting February 2, 2027, requests with a value that is not on that list will be rejected.
         /// </summary>
-        /// <value>The category of the use case.</value>
+        /// <value>The category of the use case. Must be a single value that exactly matches one of the values returned by &#x60;GET /tollFreeVerification/useCases&#x60;. Starting February 2, 2027, requests with a value that is not on that list will be rejected.</value>
         /// <example>2FA</example>
         [DataMember(Name = "useCase", IsRequired = true, EmitDefaultValue = true)]
         public string UseCase { get; set; }
@@ -204,17 +204,17 @@ namespace Bandwidth.Standard.Model
         public string IsvReseller { get; set; }
 
         /// <summary>
-        /// The Toll-Free Verification request privacy policy URL.
+        /// The Toll-Free Verification request privacy policy URL. This field will become required in February 2027.
         /// </summary>
-        /// <value>The Toll-Free Verification request privacy policy URL.</value>
+        /// <value>The Toll-Free Verification request privacy policy URL. This field will become required in February 2027.</value>
         /// <example>http://your-company.com/privacyPolicy</example>
         [DataMember(Name = "privacyPolicyUrl", EmitDefaultValue = false)]
         public string PrivacyPolicyUrl { get; set; }
 
         /// <summary>
-        /// The Toll-Free Verification request terms and conditions policy URL.
+        /// The Toll-Free Verification request terms and conditions policy URL. This field will become required in February 2027.
         /// </summary>
-        /// <value>The Toll-Free Verification request terms and conditions policy URL.</value>
+        /// <value>The Toll-Free Verification request terms and conditions policy URL. This field will become required in February 2027.</value>
         /// <example>http://your-company.com/termsAndConditions</example>
         [DataMember(Name = "termsAndConditionsUrl", EmitDefaultValue = false)]
         public string TermsAndConditionsUrl { get; set; }

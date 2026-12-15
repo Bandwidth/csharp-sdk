@@ -7,14 +7,14 @@ Name | Type | Description | Notes
 **BusinessAddress** | [**Address**](Address.md) |  | 
 **BusinessContact** | [**Contact**](Contact.md) |  | 
 **MessageVolume** | **int** | Estimated monthly volume of messages from the toll-free number. | 
-**UseCase** | **string** | The category of the use case. | 
+**UseCase** | **string** | The category of the use case. Must be a single value that exactly matches one of the values returned by &#x60;GET /tollFreeVerification/useCases&#x60;. Starting February 2, 2027, requests with a value that is not on that list will be rejected. | 
 **UseCaseSummary** | **string** | A general idea of the use case and customer. | 
 **ProductionMessageContent** | **string** | Example of message content. | 
 **OptInWorkflow** | [**OptInWorkflow**](OptInWorkflow.md) |  | 
 **AdditionalInformation** | **string** | Any additional information. | [optional] 
 **IsvReseller** | **string** | ISV name. | [optional] 
-**PrivacyPolicyUrl** | **string** | The Toll-Free Verification request privacy policy URL. | [optional] 
-**TermsAndConditionsUrl** | **string** | The Toll-Free Verification request terms and conditions policy URL. | [optional] 
+**PrivacyPolicyUrl** | **string** | The Toll-Free Verification request privacy policy URL. This field will become required in February 2027. | [optional] 
+**TermsAndConditionsUrl** | **string** | The Toll-Free Verification request terms and conditions policy URL. This field will become required in February 2027. | [optional] 
 **BusinessDba** | **string** | The company &#39;Doing Business As&#39;. | [optional] 
 **BusinessRegistrationNumber** | **string** | Government-issued business identifying number.  **As of October 19th, 2026 this field is required when &#x60;businessEntityType&#x60; is _not_ &#x60;SOLE_PROPRIETOR&#x60;. If this field is provided, &#x60;businessRegistrationType&#x60; and &#x60;businessRegistrationIssuingCountry&#x60; are also required.**  | [optional] 
 **BusinessRegistrationType** | **BusinessRegistrationTypeEnum** |  | [optional] 

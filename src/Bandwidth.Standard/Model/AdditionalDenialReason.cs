@@ -43,7 +43,8 @@ namespace Bandwidth.Standard.Model
         /// <param name="statusCode">Reason code for denial. (required).</param>
         /// <param name="reason">Explanation for why a verification request was declined. (required).</param>
         /// <param name="resubmitAllowed">Whether a Toll-Free Verification request qualifies for resubmission via PUT. (required).</param>
-        public AdditionalDenialReason(int statusCode = default(int), string reason = default(string), bool resubmitAllowed = default(bool))
+        /// <param name="rejectionCode">Code for the denial reason, as a string.  - Codes from Bandwidth&#39;s review have a &#x60;TF-&#x60; prefix (for example, &#x60;TF-4001&#x60;). - Codes from Bandwidth&#39;s third-party verification partner have no prefix (for example, &#x60;4001&#x60; or &#x60;1101&#x60;).  The numeric part matches the integer denial code returned alongside it.  For a list of rejection codes and what they mean, see [Bandwidth Toll-Free Vetting Rejection Reasons](https://www.bandwidth.com/support/en/articles/18182873-bandwidth-toll-free-vetting-rejection-reasons).  **This field will be present starting February 2, 2027.**.</param>
+        public AdditionalDenialReason(int statusCode = default(int), string reason = default(string), bool resubmitAllowed = default(bool), string rejectionCode = default(string))
         {
             this.StatusCode = statusCode;
             // to ensure "reason" is required (not null)
@@ -53,13 +54,14 @@ namespace Bandwidth.Standard.Model
             }
             this.Reason = reason;
             this.ResubmitAllowed = resubmitAllowed;
+            this.RejectionCode = rejectionCode;
         }
 
         /// <summary>
         /// Reason code for denial.
         /// </summary>
         /// <value>Reason code for denial.</value>
-        /// <example>511</example>
+        /// <example>1101</example>
         [DataMember(Name = "statusCode", IsRequired = true, EmitDefaultValue = true)]
         public int StatusCode { get; set; }
 
@@ -80,6 +82,14 @@ namespace Bandwidth.Standard.Model
         public bool ResubmitAllowed { get; set; }
 
         /// <summary>
+        /// Code for the denial reason, as a string.  - Codes from Bandwidth&#39;s review have a &#x60;TF-&#x60; prefix (for example, &#x60;TF-4001&#x60;). - Codes from Bandwidth&#39;s third-party verification partner have no prefix (for example, &#x60;4001&#x60; or &#x60;1101&#x60;).  The numeric part matches the integer denial code returned alongside it.  For a list of rejection codes and what they mean, see [Bandwidth Toll-Free Vetting Rejection Reasons](https://www.bandwidth.com/support/en/articles/18182873-bandwidth-toll-free-vetting-rejection-reasons).  **This field will be present starting February 2, 2027.**
+        /// </summary>
+        /// <value>Code for the denial reason, as a string.  - Codes from Bandwidth&#39;s review have a &#x60;TF-&#x60; prefix (for example, &#x60;TF-4001&#x60;). - Codes from Bandwidth&#39;s third-party verification partner have no prefix (for example, &#x60;4001&#x60; or &#x60;1101&#x60;).  The numeric part matches the integer denial code returned alongside it.  For a list of rejection codes and what they mean, see [Bandwidth Toll-Free Vetting Rejection Reasons](https://www.bandwidth.com/support/en/articles/18182873-bandwidth-toll-free-vetting-rejection-reasons).  **This field will be present starting February 2, 2027.**</value>
+        /// <example>TF-4001</example>
+        [DataMember(Name = "rejectionCode", EmitDefaultValue = true)]
+        public string RejectionCode { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -90,6 +100,7 @@ namespace Bandwidth.Standard.Model
             sb.Append("  StatusCode: ").Append(StatusCode).Append("\n");
             sb.Append("  Reason: ").Append(Reason).Append("\n");
             sb.Append("  ResubmitAllowed: ").Append(ResubmitAllowed).Append("\n");
+            sb.Append("  RejectionCode: ").Append(RejectionCode).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

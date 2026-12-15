@@ -4839,7 +4839,7 @@ paths:
       description: |-
         Submit a request for verification of a toll-free phone number.
 
-        **Upcoming change (effective January 2027):** If any phone number in the request already has a verification in progress, the request will be rejected with a `409 Conflict`.
+        **Upcoming change (effective February 2, 2027):** If any phone number in the request already has a verification in progress, the request will be rejected with a `409 Conflict`.
         This check is all-or-nothing: if a single phone number conflicts, the entire request is rejected and **none** of the phone numbers in the request are submitted.
         Today, these requests are accepted with a `202`.
       operationId: requestTollFreeVerification
@@ -4946,7 +4946,7 @@ paths:
       description: |-
         Delete a toll-free verification submission for a toll-free number.
 
-        **Upcoming change (effective January 2027):** If a verification for the phone number is in progress, it will be cancelled and the submission will then be deleted asynchronously.
+        **Upcoming change (effective February 2, 2027):** If a verification for the phone number is in progress, it will be cancelled and the submission will then be deleted asynchronously.
       operationId: deleteVerificationRequest
       parameters:
       - description: Your Bandwidth Account ID.
@@ -5160,7 +5160,7 @@ paths:
         Submissions are only eligible for resubmission for 7 days within being processed and if resubmission is allowed (resubmitAllowed field is true).
         Returns a `404` if no verification request exists for the phone number, and a `400` if the existing request is not eligible for resubmission.
 
-        **Upcoming change (effective January 2027):** If a verification for the phone number is in progress, the update will be rejected with a `409 Conflict`.
+        **Upcoming change (effective February 2, 2027):** If a verification for the phone number is in progress, the update will be rejected with a `409 Conflict`.
       operationId: updateTollFreeVerificationRequest
       parameters:
       - description: Your Bandwidth Account ID.
@@ -13403,6 +13403,16 @@ components:
           $ref: '#/components/schemas/diversion'
         stirShaken:
           $ref: '#/components/schemas/stirShaken'
+        identity:
+          description: |-
+            The STIR/SHAKEN `Identity` header value for the inbound call, including its `info`, `alg` and `ppt`
+            parameters. Only present when the
+            [Inbound Transit Identity Header Service](https://www.bandwidth.com/support/en/articles/12823012-stir-shaken-transit-identity-header-services)
+            is turned on for the Location of the called telephone number and the call was signed by the
+            originating carrier. If the call has more than one `Identity` header, only the first is included.
+          example: eyJhbGciOiJFUzI1NiIsInBwdCI6InNoYWtlbiIsInR5cCI6InBhc3Nwb3J0IiwieDV1IjoiaHR0cHM6Ly9idy1zaGFrZW4tY2VydC1wdWIuczMuYW1hem9uYXdzLmNvbS9iYW5kd2lkdGgtc2hha2VuLWNlcnRfMjAyMzA3MTYucGVtIn0.eyJhdHRlc3QiOiJBIiwiZGVzdCI6eyJ0biI6WyIxOTg0MjgyMDI4MCJdfSwiaWF0IjoxNjU2NTM0MzM2LCJvcmlnIjp7InRuIjoiMTkxOTQ0NDI2ODMifSwib3JpZ2lkIjoiNDk0NTlhOGEtNDJmNi0zNTFjLTkzNjEtYWRmNTdhOWUwOGNhIn0.56un9sRw_uH-sbJvnUsqdevlVxbOVjn8MVlGTlBMicjaZuRRwxfiNp-C9zYCMKTTCbc-QdYPN05F61XNVN4D3w;info=<https://bw-shaken-cert-pub.s3.amazonaws.com/bandwidth-shaken-cert_20230716.pem>;alg=ES256;ppt=shaken
+          nullable: true
+          type: string
         uui:
           description: "The value of the `User-To-User` header to send within the\
             \ initial `INVITE`. Must include the encoding parameter as specified in\
@@ -14658,6 +14668,16 @@ components:
           example: 99759086-1335-11ed-9bcf-5f7d464e91af
           type: string
       type: object
+    inboundIdentity:
+      description: |-
+        The STIR/SHAKEN `Identity` header value for the inbound call, including its `info`, `alg` and `ppt`
+        parameters. Only present when the
+        [Inbound Transit Identity Header Service](https://www.bandwidth.com/support/en/articles/12823012-stir-shaken-transit-identity-header-services)
+        is turned on for the Location of the called telephone number and the call was signed by the
+        originating carrier. If the call has more than one `Identity` header, only the first is included.
+      example: eyJhbGciOiJFUzI1NiIsInBwdCI6InNoYWtlbiIsInR5cCI6InBhc3Nwb3J0IiwieDV1IjoiaHR0cHM6Ly9idy1zaGFrZW4tY2VydC1wdWIuczMuYW1hem9uYXdzLmNvbS9iYW5kd2lkdGgtc2hha2VuLWNlcnRfMjAyMzA3MTYucGVtIn0.eyJhdHRlc3QiOiJBIiwiZGVzdCI6eyJ0biI6WyIxOTg0MjgyMDI4MCJdfSwiaWF0IjoxNjU2NTM0MzM2LCJvcmlnIjp7InRuIjoiMTkxOTQ0NDI2ODMifSwib3JpZ2lkIjoiNDk0NTlhOGEtNDJmNi0zNTFjLTkzNjEtYWRmNTdhOWUwOGNhIn0.56un9sRw_uH-sbJvnUsqdevlVxbOVjn8MVlGTlBMicjaZuRRwxfiNp-C9zYCMKTTCbc-QdYPN05F61XNVN4D3w;info=<https://bw-shaken-cert-pub.s3.amazonaws.com/bandwidth-shaken-cert_20230716.pem>;alg=ES256;ppt=shaken
+      nullable: true
+      type: string
     uui:
       description: "The value of the `User-To-User` header to send within the initial\
         \ `INVITE`. Must include the encoding parameter as specified in RFC 7433.\
@@ -15317,13 +15337,88 @@ components:
       type: string
     denialStatusCode:
       description: Reason code for denial.
-      example: 511
+      example: 1101
       type: integer
     denialStatusCodeNullable:
       description: Reason code for denial.
-      example: 511
+      example: 1101
       nullable: true
       type: integer
+    decisionSource:
+      description: |-
+        Who made the verification decision for the toll-free number.
+
+        - `BANDWIDTH`: Bandwidth made the decision.
+        - `PARTNER`: Bandwidth's third-party verification partner made the decision.
+
+        This field is `null` or omitted if no decision has been made.
+
+        **This field will be present starting February 2, 2027.**
+      enum:
+      - BANDWIDTH
+      - PARTNER
+      example: BANDWIDTH
+      nullable: true
+      type: string
+    verificationStatus:
+      description: |-
+        The verification status of the toll-free number itself, separate from the status of its most recent submission (see `submissionStatus`).
+
+        - `VERIFIED`: The toll-free number is verified. A number becomes `VERIFIED` when Bandwidth's third-party verification partner approves a submission.
+        - `UNVERIFIED`: The toll-free number is not verified. A number becomes `UNVERIFIED` when the partner rejects a submission that does not qualify for resubmission (`resubmitAllowed` is `false`), when the time allowed to resubmit a rejected submission runs out, or when the number is blocked (`blocked` is `true`).
+
+        Nothing else changes this field. For example, a verified number with a new submission in progress has `verificationStatus` `VERIFIED` and `submissionStatus` `PENDING`. A verified number whose new submission was rejected has `VERIFIED` and `REJECTED` if the rejection came from Bandwidth's review, or while the submission still qualifies for resubmission.
+
+        The existing `status` field is unchanged and is still returned.
+
+        This field is `null` or omitted if it has no value.
+
+        **This field will be present starting February 2, 2027.**
+      enum:
+      - VERIFIED
+      - UNVERIFIED
+      example: VERIFIED
+      nullable: true
+      type: string
+    submissionStatus:
+      description: |-
+        The status of the most recent verification submission for the toll-free number, separate from the verification status of the number itself (see `verificationStatus`).
+
+        - `PENDING`: The submission is pending a decision.
+        - `BW_VETTING_SUCCESS`: The submission has passed Bandwidth's vetting.
+        - `APPROVED`: The submission was approved.
+        - `REJECTED`: The submission was rejected.
+
+        A pending submission does not change `verificationStatus`, and a rejected one does not always change it. A verified number can have `verificationStatus` `VERIFIED` with `submissionStatus` `PENDING`, or with `REJECTED` if the rejection came from Bandwidth's review or while the submission still qualifies for resubmission. See `verificationStatus`.
+
+        The existing `status` field is unchanged and is still returned.
+
+        This field is `null` or omitted if it has no value.
+
+        **This field will be present starting February 2, 2027.**
+      enum:
+      - PENDING
+      - APPROVED
+      - REJECTED
+      - BW_VETTING_SUCCESS
+      example: APPROVED
+      nullable: true
+      type: string
+    rejectionCode:
+      description: |-
+        Code for the denial reason, as a string.
+
+        - Codes from Bandwidth's review have a `TF-` prefix (for example, `TF-4001`).
+        - Codes from Bandwidth's third-party verification partner have no prefix (for example, `4001` or `1101`).
+
+        The numeric part matches the integer denial code returned alongside it.
+
+        For a list of rejection codes and what they mean, see [Bandwidth Toll-Free Vetting Rejection Reasons](https://www.bandwidth.com/support/en/articles/18182873-bandwidth-toll-free-vetting-rejection-reasons).
+
+        **This field will be present starting February 2, 2027.**
+      example: TF-4001
+      nullable: true
+      type: string
     resubmitAllowed:
       description: Whether a Toll-Free Verification request qualifies for resubmission
         via PUT.
@@ -15333,7 +15428,7 @@ components:
       properties:
         statusCode:
           description: Reason code for denial.
-          example: 511
+          example: 1101
           type: integer
         reason:
           description: Explanation for why a verification request was declined.
@@ -15346,6 +15441,21 @@ components:
             via PUT.
           example: true
           type: boolean
+        rejectionCode:
+          description: |-
+            Code for the denial reason, as a string.
+
+            - Codes from Bandwidth's review have a `TF-` prefix (for example, `TF-4001`).
+            - Codes from Bandwidth's third-party verification partner have no prefix (for example, `4001` or `1101`).
+
+            The numeric part matches the integer denial code returned alongside it.
+
+            For a list of rejection codes and what they mean, see [Bandwidth Toll-Free Vetting Rejection Reasons](https://www.bandwidth.com/support/en/articles/18182873-bandwidth-toll-free-vetting-rejection-reasons).
+
+            **This field will be present starting February 2, 2027.**
+          example: TF-4001
+          nullable: true
+          type: string
       required:
       - reason
       - resubmitAllowed
@@ -15362,13 +15472,14 @@ components:
       example: Toll-free number was used to send spam messages
       type: string
     privacyPolicyUrl:
-      description: The Toll-Free Verification request privacy policy URL.
+      description: The Toll-Free Verification request privacy policy URL. This field
+        will become required in February 2027.
       example: http://your-company.com/privacyPolicy
       maxLength: 500
       type: string
     termsAndConditionsUrl:
       description: The Toll-Free Verification request terms and conditions policy
-        URL.
+        URL. This field will become required in February 2027.
       example: http://your-company.com/termsAndConditions
       maxLength: 500
       type: string
@@ -15503,7 +15614,10 @@ components:
           minItems: 1
           type: array
         useCase:
-          description: The category of the use case.
+          description: "The category of the use case. Must be a single value that\
+            \ exactly matches one of the values returned by `GET /tollFreeVerification/useCases`.\
+            \ Starting February 2, 2027, requests with a value that is not on that\
+            \ list will be rejected."
           example: 2FA
           maxLength: 500
           minLength: 0
@@ -15539,13 +15653,14 @@ components:
           nullable: true
           type: string
         privacyPolicyUrl:
-          description: The Toll-Free Verification request privacy policy URL.
+          description: The Toll-Free Verification request privacy policy URL. This
+            field will become required in February 2027.
           example: http://your-company.com/privacyPolicy
           maxLength: 500
           type: string
         termsAndConditionsUrl:
           description: The Toll-Free Verification request terms and conditions policy
-            URL.
+            URL. This field will become required in February 2027.
           example: http://your-company.com/termsAndConditions
           maxLength: 500
           type: string
@@ -15640,7 +15755,10 @@ components:
           minimum: 10
           type: integer
         useCase:
-          description: The category of the use case.
+          description: "The category of the use case. Must be a single value that\
+            \ exactly matches one of the values returned by `GET /tollFreeVerification/useCases`.\
+            \ Starting February 2, 2027, requests with a value that is not on that\
+            \ list will be rejected."
           example: 2FA
           maxLength: 500
           minLength: 0
@@ -15676,13 +15794,14 @@ components:
           nullable: true
           type: string
         privacyPolicyUrl:
-          description: The Toll-Free Verification request privacy policy URL.
+          description: The Toll-Free Verification request privacy policy URL. This
+            field will become required in February 2027.
           example: http://your-company.com/privacyPolicy
           maxLength: 500
           type: string
         termsAndConditionsUrl:
           description: The Toll-Free Verification request terms and conditions policy
-            URL.
+            URL. This field will become required in February 2027.
           example: http://your-company.com/termsAndConditions
           maxLength: 500
           type: string
@@ -15853,12 +15972,14 @@ components:
           description: An optional list of denial reasons in addition to declineReasonDescription
             when multiple reasons apply.
           example:
-          - statusCode: 512
+          - statusCode: 8105
             reason: Reason A
             resubmitAllowed: true
-          - statusCode: 513
+            rejectionCode: TF-8105
+          - statusCode: 9102
             reason: Reason B
             resubmitAllowed: true
+            rejectionCode: TF-9102
           items:
             $ref: '#/components/schemas/additionalDenialReason'
           type: array
@@ -15870,8 +15991,23 @@ components:
           type: string
         denialStatusCode:
           description: Reason code for denial.
-          example: 511
+          example: 1101
           type: integer
+        rejectionCode:
+          description: |-
+            Code for the denial reason, as a string.
+
+            - Codes from Bandwidth's review have a `TF-` prefix (for example, `TF-4001`).
+            - Codes from Bandwidth's third-party verification partner have no prefix (for example, `4001` or `1101`).
+
+            The numeric part matches the integer denial code returned alongside it.
+
+            For a list of rejection codes and what they mean, see [Bandwidth Toll-Free Vetting Rejection Reasons](https://www.bandwidth.com/support/en/articles/18182873-bandwidth-toll-free-vetting-rejection-reasons).
+
+            **This field will be present starting February 2, 2027.**
+          example: TF-4001
+          nullable: true
+          type: string
         internalTicketNumber:
           description: Unique identifier (UUID) generated by Bandwidth to assist in
             tracking the verification status of a toll-free number.
@@ -15894,6 +16030,12 @@ components:
           default: UNVERIFIED
           example: UNVERIFIED
           type: string
+        decisionSource:
+          $ref: '#/components/schemas/decisionSource'
+        verificationStatus:
+          $ref: '#/components/schemas/verificationStatus'
+        submissionStatus:
+          $ref: '#/components/schemas/submissionStatus'
         blocked:
           description: Whether a Toll-Free Verification is blocked. This attribute
             will only be defined when the number is blocked.
@@ -15921,6 +16063,12 @@ components:
           type: string
         status:
           $ref: '#/components/schemas/tfvCallbackStatusEnum'
+        decisionSource:
+          $ref: '#/components/schemas/decisionSource'
+        verificationStatus:
+          $ref: '#/components/schemas/verificationStatus'
+        submissionStatus:
+          $ref: '#/components/schemas/submissionStatus'
         internalTicketNumber:
           description: Unique identifier (UUID) generated by Bandwidth to assist in
             tracking the verification status of a toll-free number.
@@ -15943,6 +16091,12 @@ components:
           type: string
         status:
           $ref: '#/components/schemas/tfvCallbackStatusEnum'
+        decisionSource:
+          $ref: '#/components/schemas/decisionSource'
+        verificationStatus:
+          $ref: '#/components/schemas/verificationStatus'
+        submissionStatus:
+          $ref: '#/components/schemas/submissionStatus'
         internalTicketNumber:
           description: Unique identifier (UUID) generated by Bandwidth to assist in
             tracking the verification status of a toll-free number.
@@ -16160,7 +16314,10 @@ components:
         type: string
       type: array
     useCase:
-      description: The category of the use case.
+      description: "The category of the use case. Must be a single value that exactly\
+        \ matches one of the values returned by `GET /tollFreeVerification/useCases`.\
+        \ Starting February 2, 2027, requests with a value that is not on that list\
+        \ will be rejected."
       example: 2FA
       maxLength: 500
       minLength: 0
@@ -16371,6 +16528,7 @@ components:
       type: object
     tfvStatus:
       example:
+        verificationStatus: VERIFIED
         blockedReason: Toll-free number was used to send spam messages
         resubmitAllowed: true
         createdDateTime: 2021-06-08T06:45:13Z
@@ -16378,15 +16536,19 @@ components:
           is not accessible / not available
         internalTicketNumber: acde070d-8c4c-4f0d-9d8a-162843c10333
         phoneNumber: "+18005555555"
+        submissionStatus: APPROVED
         blocked: true
-        denialStatusCode: 511
+        denialStatusCode: 1101
+        rejectionCode: TF-4001
         additionalDenialReasons:
-        - statusCode: 512
+        - statusCode: 8105
           reason: Reason A
           resubmitAllowed: true
-        - statusCode: 513
+          rejectionCode: TF-8105
+        - statusCode: 9102
           reason: Reason B
           resubmitAllowed: true
+          rejectionCode: TF-9102
         modifiedDateTime: 2021-06-08T06:45:13Z
         submission:
           additionalInformation: Any additional information
@@ -16421,6 +16583,7 @@ components:
             state: NC
             url: https://www.example.com/path/to/resource
           useCaseSummary: Text summarizing the use case for the toll-free number
+        decisionSource: BANDWIDTH
         cvToken: cv.user123|sess456|mno|tfree|read_write|X7yZ9aBcDeFgHiJkLmNoPqRsTuVwXyZ0123456789aBcDeFgHiJkLmNoPqRsTuVwXyZ0123456789aBcDeFgHiJkLmNoPqRsTuVwXyZ0123456789aBcDeFgHiJkLmNoPqRsTuVwXyZ0123456789aBcDeFgHiJkLmNoPqRsTuVwXyZ0123456789aBcDeFgHiJkLmNoPqRsTuVwXyZ0123456789aBcDeFgHiJkLmNoPqRsTuVwXyZ0123456789aBcDeFgHiJkLmNoPqRsTuVwXyZ0123456789aBcDeFgHiJkLmNoPqRsTuVwXyZ0123456789aBcDeFgHiJkLmNoPqRsTuVwXyZ0123456789aBcDeFgHiJkLmNoPqRsTuVwXyZ0123456789aBcDeFgHiJkLmNoPqRsTuVwXyZ0123456789aBcDeFgHiJkLmNoPqRsTuVw
         status: VERIFIED
       properties:
@@ -16448,19 +16611,36 @@ components:
           type: string
         denialStatusCode:
           description: Reason code for denial.
-          example: 511
+          example: 1101
           nullable: true
           type: integer
+        rejectionCode:
+          description: |-
+            Code for the denial reason, as a string.
+
+            - Codes from Bandwidth's review have a `TF-` prefix (for example, `TF-4001`).
+            - Codes from Bandwidth's third-party verification partner have no prefix (for example, `4001` or `1101`).
+
+            The numeric part matches the integer denial code returned alongside it.
+
+            For a list of rejection codes and what they mean, see [Bandwidth Toll-Free Vetting Rejection Reasons](https://www.bandwidth.com/support/en/articles/18182873-bandwidth-toll-free-vetting-rejection-reasons).
+
+            **This field will be present starting February 2, 2027.**
+          example: TF-4001
+          nullable: true
+          type: string
         additionalDenialReasons:
           description: An optional list of denial reasons in addition to declineReasonDescription
             when multiple reasons apply.
           example:
-          - statusCode: 512
+          - statusCode: 8105
             reason: Reason A
             resubmitAllowed: true
-          - statusCode: 513
+            rejectionCode: TF-8105
+          - statusCode: 9102
             reason: Reason B
             resubmitAllowed: true
+            rejectionCode: TF-9102
           items:
             $ref: '#/components/schemas/additionalDenialReason'
           nullable: true
@@ -16470,6 +16650,12 @@ components:
             via PUT.
           example: true
           type: boolean
+        decisionSource:
+          $ref: '#/components/schemas/decisionSource'
+        verificationStatus:
+          $ref: '#/components/schemas/verificationStatus'
+        submissionStatus:
+          $ref: '#/components/schemas/submissionStatus'
         createdDateTime:
           description: Date and time the verification request was created.
           example: 2021-06-08T06:45:13Z
@@ -16549,7 +16735,10 @@ components:
           minimum: 10
           type: integer
         useCase:
-          description: The category of the use case.
+          description: "The category of the use case. Must be a single value that\
+            \ exactly matches one of the values returned by `GET /tollFreeVerification/useCases`.\
+            \ Starting February 2, 2027, requests with a value that is not on that\
+            \ list will be rejected."
           example: 2FA
           maxLength: 500
           minLength: 0
@@ -16585,13 +16774,14 @@ components:
           nullable: true
           type: string
         privacyPolicyUrl:
-          description: The Toll-Free Verification request privacy policy URL.
+          description: The Toll-Free Verification request privacy policy URL. This
+            field will become required in February 2027.
           example: http://your-company.com/privacyPolicy
           maxLength: 500
           type: string
         termsAndConditionsUrl:
           description: The Toll-Free Verification request terms and conditions policy
-            URL.
+            URL. This field will become required in February 2027.
           example: http://your-company.com/termsAndConditions
           maxLength: 500
           type: string
