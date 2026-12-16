@@ -53,10 +53,11 @@ namespace Bandwidth.Standard.Model
         /// <param name="startTime">Time the call was started, in ISO 8601 format..</param>
         /// <param name="diversion">diversion.</param>
         /// <param name="stirShaken">stirShaken.</param>
+        /// <param name="identity">The STIR/SHAKEN &#x60;Identity&#x60; header value for the inbound call, including its &#x60;info&#x60;, &#x60;alg&#x60; and &#x60;ppt&#x60; parameters. Only present when the [Inbound Transit Identity Header Service](https://www.bandwidth.com/support/en/articles/12823012-stir-shaken-transit-identity-header-services) is turned on for the Location of the called telephone number and the call was signed by the originating carrier. If the call has more than one &#x60;Identity&#x60; header, only the first is included..</param>
         /// <param name="uui">The value of the &#x60;User-To-User&#x60; header to send within the initial &#x60;INVITE&#x60;. Must include the encoding parameter as specified in RFC 7433. Only &#x60;base64&#x60;, &#x60;jwt&#x60; and &#x60;hex&#x60; encoding are currently allowed. This value, including the encoding specifier, may not exceed 256 characters..</param>
         /// <param name="sipCallId">(optional) The SIP Call-ID of the call&#39;s current SIP dialog with Bandwidth&#39;s SBC. Used to correlate dialogs and trace calls. Present on any call, inbound or outbound, once that dialog has been established; may be absent very early in a call before the dialog exists..</param>
         /// <param name="sipHeaders">(optional) Map of SIP headers, with lowercase keys (SIP headers are case-insensitive). On the Initiate callback, contains the customer-supplied X-* headers from the original INVITE; present only for inbound SIP URI calls with custom headers. On the Disconnect and Transfer Disconnect callbacks, contains a single &#x60;reason&#x60; key holding the raw, unmodified &#x60;Reason&#x60; header value from the final SIP response that rejected an outbound call (or transferred leg); present only when that response included a &#x60;Reason&#x60; header (for example, &#x60;v&#x3D;analytics1&#x60; call-analytics block information from a terminating carrier). If the response carries more than one &#x60;Reason&#x60; header, all values are returned in the order received, separated by &#x60;, &#x60;. Note - on the Initiate callback, keys preserve the original SIP header name in lowercase rather than Bandwidth&#39;s usual camelCase JSON convention, since these are passthrough values from the caller&#39;s SIP INVITE, not Bandwidth-defined fields. If the same header name is sent more than once in the INVITE, only the last value is kept. The example shown is for the Initiate callback; on the Disconnect and Transfer Disconnect callbacks the only key is &#x60;reason&#x60;..</param>
-        public InitiateCallback(string eventType = default(string), DateTime eventTime = default(DateTime), string accountId = default(string), string applicationId = default(string), string from = default(string), string to = default(string), CallDirectionEnum? direction = default(CallDirectionEnum?), string callId = default(string), string callUrl = default(string), DateTime startTime = default(DateTime), Diversion diversion = default(Diversion), StirShaken stirShaken = default(StirShaken), string uui = default(string), string sipCallId = default(string), Dictionary<string, string> sipHeaders = default(Dictionary<string, string>))
+        public InitiateCallback(string eventType = default(string), DateTime eventTime = default(DateTime), string accountId = default(string), string applicationId = default(string), string from = default(string), string to = default(string), CallDirectionEnum? direction = default(CallDirectionEnum?), string callId = default(string), string callUrl = default(string), DateTime startTime = default(DateTime), Diversion diversion = default(Diversion), StirShaken stirShaken = default(StirShaken), string identity = default(string), string uui = default(string), string sipCallId = default(string), Dictionary<string, string> sipHeaders = default(Dictionary<string, string>))
         {
             this.EventType = eventType;
             this.EventTime = eventTime;
@@ -70,6 +71,7 @@ namespace Bandwidth.Standard.Model
             this.StartTime = startTime;
             this.Diversion = diversion;
             this.StirShaken = stirShaken;
+            this.Identity = identity;
             this.Uui = uui;
             this.SipCallId = sipCallId;
             this.SipHeaders = sipHeaders;
@@ -160,6 +162,14 @@ namespace Bandwidth.Standard.Model
         public StirShaken StirShaken { get; set; }
 
         /// <summary>
+        /// The STIR/SHAKEN &#x60;Identity&#x60; header value for the inbound call, including its &#x60;info&#x60;, &#x60;alg&#x60; and &#x60;ppt&#x60; parameters. Only present when the [Inbound Transit Identity Header Service](https://www.bandwidth.com/support/en/articles/12823012-stir-shaken-transit-identity-header-services) is turned on for the Location of the called telephone number and the call was signed by the originating carrier. If the call has more than one &#x60;Identity&#x60; header, only the first is included.
+        /// </summary>
+        /// <value>The STIR/SHAKEN &#x60;Identity&#x60; header value for the inbound call, including its &#x60;info&#x60;, &#x60;alg&#x60; and &#x60;ppt&#x60; parameters. Only present when the [Inbound Transit Identity Header Service](https://www.bandwidth.com/support/en/articles/12823012-stir-shaken-transit-identity-header-services) is turned on for the Location of the called telephone number and the call was signed by the originating carrier. If the call has more than one &#x60;Identity&#x60; header, only the first is included.</value>
+        /// <example>eyJhbGciOiJFUzI1NiIsInBwdCI6InNoYWtlbiIsInR5cCI6InBhc3Nwb3J0IiwieDV1IjoiaHR0cHM6Ly9idy1zaGFrZW4tY2VydC1wdWIuczMuYW1hem9uYXdzLmNvbS9iYW5kd2lkdGgtc2hha2VuLWNlcnRfMjAyMzA3MTYucGVtIn0.eyJhdHRlc3QiOiJBIiwiZGVzdCI6eyJ0biI6WyIxOTg0MjgyMDI4MCJdfSwiaWF0IjoxNjU2NTM0MzM2LCJvcmlnIjp7InRuIjoiMTkxOTQ0NDI2ODMifSwib3JpZ2lkIjoiNDk0NTlhOGEtNDJmNi0zNTFjLTkzNjEtYWRmNTdhOWUwOGNhIn0.56un9sRw_uH-sbJvnUsqdevlVxbOVjn8MVlGTlBMicjaZuRRwxfiNp-C9zYCMKTTCbc-QdYPN05F61XNVN4D3w;info&#x3D;&lt;https://bw-shaken-cert-pub.s3.amazonaws.com/bandwidth-shaken-cert_20230716.pem&gt;;alg&#x3D;ES256;ppt&#x3D;shaken</example>
+        [DataMember(Name = "identity", EmitDefaultValue = true)]
+        public string Identity { get; set; }
+
+        /// <summary>
         /// The value of the &#x60;User-To-User&#x60; header to send within the initial &#x60;INVITE&#x60;. Must include the encoding parameter as specified in RFC 7433. Only &#x60;base64&#x60;, &#x60;jwt&#x60; and &#x60;hex&#x60; encoding are currently allowed. This value, including the encoding specifier, may not exceed 256 characters.
         /// </summary>
         /// <value>The value of the &#x60;User-To-User&#x60; header to send within the initial &#x60;INVITE&#x60;. Must include the encoding parameter as specified in RFC 7433. Only &#x60;base64&#x60;, &#x60;jwt&#x60; and &#x60;hex&#x60; encoding are currently allowed. This value, including the encoding specifier, may not exceed 256 characters.</value>
@@ -203,6 +213,7 @@ namespace Bandwidth.Standard.Model
             sb.Append("  StartTime: ").Append(StartTime).Append("\n");
             sb.Append("  Diversion: ").Append(Diversion).Append("\n");
             sb.Append("  StirShaken: ").Append(StirShaken).Append("\n");
+            sb.Append("  Identity: ").Append(Identity).Append("\n");
             sb.Append("  Uui: ").Append(Uui).Append("\n");
             sb.Append("  SipCallId: ").Append(SipCallId).Append("\n");
             sb.Append("  SipHeaders: ").Append(SipHeaders).Append("\n");
