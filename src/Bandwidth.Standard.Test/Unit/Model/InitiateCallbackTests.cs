@@ -168,6 +168,16 @@ namespace Bandwidth.Standard.Test.Unit.Model
             Assert.IsType<StirShaken>(instance.StirShaken);
         }
         /// <summary>
+        /// Test the property 'Identity'
+        /// </summary>
+        [Fact]
+        public void IdentityTest()
+        {
+            instance.Identity = "eyJhbGciOiJFUzI1NiJ9.eyJhdHRlc3QiOiJBIn0.c2ln;info=<https://cert.example/cert.pem>;alg=ES256;ppt=shaken";
+            Assert.IsType<string>(instance.Identity);
+            Assert.Equal("eyJhbGciOiJFUzI1NiJ9.eyJhdHRlc3QiOiJBIn0.c2ln;info=<https://cert.example/cert.pem>;alg=ES256;ppt=shaken", instance.Identity);
+        }
+        /// <summary>
         /// Test the property 'uui'
         /// </summary>
         [Fact]
