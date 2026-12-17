@@ -43,19 +43,19 @@ namespace Bandwidth.Standard.Model
         /// Gets or Sets DecisionSource
         /// </summary>
         [DataMember(Name = "decisionSource", EmitDefaultValue = true)]
-        public DecisionSource? DecisionSource { get; set; }
+        public DecisionSourceEnum? DecisionSource { get; set; }
 
         /// <summary>
         /// Gets or Sets VerificationStatus
         /// </summary>
         [DataMember(Name = "verificationStatus", EmitDefaultValue = true)]
-        public VerificationStatus? VerificationStatus { get; set; }
+        public VerificationStatusEnum? VerificationStatus { get; set; }
 
         /// <summary>
         /// Gets or Sets SubmissionStatus
         /// </summary>
         [DataMember(Name = "submissionStatus", EmitDefaultValue = true)]
-        public SubmissionStatus? SubmissionStatus { get; set; }
+        public SubmissionStatusEnum? SubmissionStatus { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="TfvStatus" /> class.
         /// </summary>
@@ -76,7 +76,7 @@ namespace Bandwidth.Standard.Model
         /// <param name="blocked">Whether a Toll-Free Verification is blocked. This attribute will only be defined when the number is blocked..</param>
         /// <param name="blockedReason">The reason why the Toll-Free Verification is blocked. This attribute will only be defined when the number is blocked..</param>
         /// <param name="cvToken">The token provided by Campaign Verify to validate your political use case. Only required for 527 political organizations. If you are not a 527 political organization, this field should be omitted. Supplying an empty string will likely result in rejection..</param>
-        public TfvStatus(string phoneNumber = default(string), TfvStatusEnum? status = default(TfvStatusEnum?), string internalTicketNumber = default(string), string declineReasonDescription = default(string), int? denialStatusCode = default(int?), string rejectionCode = default(string), List<AdditionalDenialReason> additionalDenialReasons = default(List<AdditionalDenialReason>), bool resubmitAllowed = default(bool), DecisionSource? decisionSource = default(DecisionSource?), VerificationStatus? verificationStatus = default(VerificationStatus?), SubmissionStatus? submissionStatus = default(SubmissionStatus?), DateTime createdDateTime = default(DateTime), DateTime modifiedDateTime = default(DateTime), TfvSubmissionInfo submission = default(TfvSubmissionInfo), bool blocked = default(bool), string blockedReason = default(string), string cvToken = default(string))
+        public TfvStatus(string phoneNumber = default(string), TfvStatusEnum? status = default(TfvStatusEnum?), string internalTicketNumber = default(string), string declineReasonDescription = default(string), int? denialStatusCode = default(int?), string rejectionCode = default(string), List<AdditionalDenialReason> additionalDenialReasons = default(List<AdditionalDenialReason>), bool resubmitAllowed = default(bool), DecisionSourceEnum? decisionSource = default(DecisionSourceEnum?), VerificationStatusEnum? verificationStatus = default(VerificationStatusEnum?), SubmissionStatusEnum? submissionStatus = default(SubmissionStatusEnum?), DateTime createdDateTime = default(DateTime), DateTime modifiedDateTime = default(DateTime), TfvSubmissionInfo submission = default(TfvSubmissionInfo), bool blocked = default(bool), string blockedReason = default(string), string cvToken = default(string))
         {
             this.PhoneNumber = phoneNumber;
             this.Status = status;

@@ -34,7 +34,8 @@ namespace Bandwidth.Standard.Test.Unit.Model
             instance = new AdditionalDenialReason(
                 statusCode: 1,
                 reason: "reason",
-                resubmitAllowed: true
+                resubmitAllowed: true,
+                rejectionCode: "rejectionCode"
             );
         }
 
@@ -80,6 +81,16 @@ namespace Bandwidth.Standard.Test.Unit.Model
         {
             Assert.IsType<bool>(instance.ResubmitAllowed);
             Assert.True(instance.ResubmitAllowed);
+        }
+
+        /// <summary>
+        /// Test the property 'RejectionCode'
+        /// </summary>
+        [Fact]
+        public void RejectionCodeTest()
+        {
+            Assert.IsType<string>(instance.RejectionCode);
+            Assert.Equal("rejectionCode", instance.RejectionCode);
         }
     }
 }

@@ -37,19 +37,19 @@ namespace Bandwidth.Standard.Model
         /// Gets or Sets DecisionSource
         /// </summary>
         [DataMember(Name = "decisionSource", EmitDefaultValue = true)]
-        public DecisionSource? DecisionSource { get; set; }
+        public DecisionSourceEnum? DecisionSource { get; set; }
 
         /// <summary>
         /// Gets or Sets VerificationStatus
         /// </summary>
         [DataMember(Name = "verificationStatus", EmitDefaultValue = true)]
-        public VerificationStatus? VerificationStatus { get; set; }
+        public VerificationStatusEnum? VerificationStatus { get; set; }
 
         /// <summary>
         /// Gets or Sets SubmissionStatus
         /// </summary>
         [DataMember(Name = "submissionStatus", EmitDefaultValue = true)]
-        public SubmissionStatus? SubmissionStatus { get; set; }
+        public SubmissionStatusEnum? SubmissionStatus { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="VerificationDenialWebhook" /> class.
         /// </summary>
@@ -67,7 +67,7 @@ namespace Bandwidth.Standard.Model
         /// <param name="submissionStatus">submissionStatus.</param>
         /// <param name="blocked">Whether a Toll-Free Verification is blocked. This attribute will only be defined when the number is blocked..</param>
         /// <param name="blockedReason">The reason why the Toll-Free Verification is blocked. This attribute will only be defined when the number is blocked..</param>
-        public VerificationDenialWebhook(string accountId = default(string), List<AdditionalDenialReason> additionalDenialReasons = default(List<AdditionalDenialReason>), string declineReasonDescription = default(string), int denialStatusCode = default(int), string rejectionCode = default(string), string internalTicketNumber = default(string), string phoneNumber = default(string), bool resubmitAllowed = default(bool), string status = @"UNVERIFIED", DecisionSource? decisionSource = default(DecisionSource?), VerificationStatus? verificationStatus = default(VerificationStatus?), SubmissionStatus? submissionStatus = default(SubmissionStatus?), bool blocked = default(bool), string blockedReason = default(string))
+        public VerificationDenialWebhook(string accountId = default(string), List<AdditionalDenialReason> additionalDenialReasons = default(List<AdditionalDenialReason>), string declineReasonDescription = default(string), int denialStatusCode = default(int), string rejectionCode = default(string), string internalTicketNumber = default(string), string phoneNumber = default(string), bool resubmitAllowed = default(bool), string status = @"UNVERIFIED", DecisionSourceEnum? decisionSource = default(DecisionSourceEnum?), VerificationStatusEnum? verificationStatus = default(VerificationStatusEnum?), SubmissionStatusEnum? submissionStatus = default(SubmissionStatusEnum?), bool blocked = default(bool), string blockedReason = default(string))
         {
             this.AccountId = accountId;
             this.AdditionalDenialReasons = additionalDenialReasons;

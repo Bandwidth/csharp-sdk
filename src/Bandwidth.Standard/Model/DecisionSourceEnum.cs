@@ -31,7 +31,7 @@ namespace Bandwidth.Standard.Model
     /// </summary>
     /// <value>Who made the verification decision for the toll-free number.  - &#x60;BANDWIDTH&#x60;: Bandwidth made the decision. - &#x60;PARTNER&#x60;: Bandwidth&#39;s third-party verification partner made the decision.  This field is &#x60;null&#x60; or omitted if no decision has been made.  **This field will be present starting February 2, 2027.**</value>
     [JsonConverter(typeof(StringEnumConverter))]
-    public enum DecisionSource
+    public enum DecisionSourceEnum
     {
         /// <summary>
         /// Enum BANDWIDTH for value: BANDWIDTH

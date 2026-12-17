@@ -13,9 +13,9 @@ Name | Type | Description | Notes
 **PhoneNumber** | **string** | Toll-free telephone number in E.164 format. | [optional] 
 **ResubmitAllowed** | **bool** | Whether a Toll-Free Verification request qualifies for resubmission via PUT. | [optional] 
 **Status** | **string** |  | [optional] [default to "UNVERIFIED"]
-**DecisionSource** | **DecisionSource** |  | [optional] 
-**VerificationStatus** | **VerificationStatus** |  | [optional] 
-**SubmissionStatus** | **SubmissionStatus** |  | [optional] 
+**DecisionSource** | **DecisionSourceEnum** |  | [optional] 
+**VerificationStatus** | **VerificationStatusEnum** |  | [optional] 
+**SubmissionStatus** | **SubmissionStatusEnum** |  | [optional] 
 **Blocked** | **bool** | Whether a Toll-Free Verification is blocked. This attribute will only be defined when the number is blocked. | [optional] 
 **BlockedReason** | **string** | The reason why the Toll-Free Verification is blocked. This attribute will only be defined when the number is blocked. | [optional] 
 

@@ -43,10 +43,14 @@ namespace Bandwidth.Standard.Test.Unit.Model
                 additionalDenialReasons: new List<AdditionalDenialReason> { additionalDenialReason },
                 declineReasonDescription: "declineReasonDescription",
                 denialStatusCode: 511,
+                rejectionCode: "rejectionCode",
                 internalTicketNumber: "internalTicketNumber",
                 phoneNumber: "+18005551234",
                 resubmitAllowed: true,
                 status: "status",
+                decisionSource: DecisionSourceEnum.BANDWIDTH,
+                verificationStatus: VerificationStatusEnum.VERIFIED,
+                submissionStatus: SubmissionStatusEnum.APPROVED,
                 blocked: false,
                 blockedReason: "blockedReason"
             );
@@ -107,6 +111,16 @@ namespace Bandwidth.Standard.Test.Unit.Model
         }
 
         /// <summary>
+        /// Test the property 'RejectionCode'
+        /// </summary>
+        [Fact]
+        public void RejectionCodeTest()
+        {
+            Assert.IsType<string>(instance.RejectionCode);
+            Assert.Equal("rejectionCode", instance.RejectionCode);
+        }
+
+        /// <summary>
         /// Test the property 'InternalTicketNumber'
         /// </summary>
         [Fact]
@@ -144,6 +158,36 @@ namespace Bandwidth.Standard.Test.Unit.Model
         {
             Assert.IsType<string>(instance.Status);
             Assert.Equal("status", instance.Status);
+        }
+
+        /// <summary>
+        /// Test the property 'DecisionSource'
+        /// </summary>
+        [Fact]
+        public void DecisionSourceTest()
+        {
+            Assert.IsType<DecisionSourceEnum>(instance.DecisionSource);
+            Assert.Equal(DecisionSourceEnum.BANDWIDTH, instance.DecisionSource);
+        }
+
+        /// <summary>
+        /// Test the property 'VerificationStatus'
+        /// </summary>
+        [Fact]
+        public void VerificationStatusTest()
+        {
+            Assert.IsType<VerificationStatusEnum>(instance.VerificationStatus);
+            Assert.Equal(VerificationStatusEnum.VERIFIED, instance.VerificationStatus);
+        }
+
+        /// <summary>
+        /// Test the property 'SubmissionStatus'
+        /// </summary>
+        [Fact]
+        public void SubmissionStatusTest()
+        {
+            Assert.IsType<SubmissionStatusEnum>(instance.SubmissionStatus);
+            Assert.Equal(SubmissionStatusEnum.APPROVED, instance.SubmissionStatus);
         }
 
         /// <summary>
