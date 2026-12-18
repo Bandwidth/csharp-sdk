@@ -58,6 +58,7 @@ docs/CreateSyncLookupResponse.md
 docs/CreateSyncLookupResponseData.md
 docs/CreateWebRtcConnectionRequest.md
 docs/DeactivationEventEnum.md
+docs/DecisionSourceEnum.md
 docs/Device.md
 docs/DeviceStatusEnum.md
 docs/DisconnectCallback.md
@@ -182,6 +183,7 @@ docs/StatusCallback.md
 docs/StatusCallbackMessage.md
 docs/StatusCallbackTypeEnum.md
 docs/StirShaken.md
+docs/SubmissionStatusEnum.md
 docs/SyncLookupRequest.md
 docs/TelephoneNumber.md
 docs/TfvBasicAuthentication.md
@@ -206,6 +208,7 @@ docs/UpdateConference.md
 docs/UpdateConferenceMember.md
 docs/VerificationDenialWebhook.md
 docs/VerificationRequest.md
+docs/VerificationStatusEnum.md
 docs/VerificationUpdateRequest.md
 docs/VerificationWebhook.md
 docs/VerifyCodeRequest.md
@@ -305,6 +308,7 @@ src/Bandwidth.Standard/Model/CreateSyncLookupResponse.cs
 src/Bandwidth.Standard/Model/CreateSyncLookupResponseData.cs
 src/Bandwidth.Standard/Model/CreateWebRtcConnectionRequest.cs
 src/Bandwidth.Standard/Model/DeactivationEventEnum.cs
+src/Bandwidth.Standard/Model/DecisionSourceEnum.cs
 src/Bandwidth.Standard/Model/Device.cs
 src/Bandwidth.Standard/Model/DeviceStatusEnum.cs
 src/Bandwidth.Standard/Model/DisconnectCallback.cs
@@ -421,6 +425,7 @@ src/Bandwidth.Standard/Model/StatusCallback.cs
 src/Bandwidth.Standard/Model/StatusCallbackMessage.cs
 src/Bandwidth.Standard/Model/StatusCallbackTypeEnum.cs
 src/Bandwidth.Standard/Model/StirShaken.cs
+src/Bandwidth.Standard/Model/SubmissionStatusEnum.cs
 src/Bandwidth.Standard/Model/SyncLookupRequest.cs
 src/Bandwidth.Standard/Model/TelephoneNumber.cs
 src/Bandwidth.Standard/Model/TfvBasicAuthentication.cs
@@ -443,6 +448,7 @@ src/Bandwidth.Standard/Model/UpdateConference.cs
 src/Bandwidth.Standard/Model/UpdateConferenceMember.cs
 src/Bandwidth.Standard/Model/VerificationDenialWebhook.cs
 src/Bandwidth.Standard/Model/VerificationRequest.cs
+src/Bandwidth.Standard/Model/VerificationStatusEnum.cs
 src/Bandwidth.Standard/Model/VerificationUpdateRequest.cs
 src/Bandwidth.Standard/Model/VerificationWebhook.cs
 src/Bandwidth.Standard/Model/VerifyCodeRequest.cs

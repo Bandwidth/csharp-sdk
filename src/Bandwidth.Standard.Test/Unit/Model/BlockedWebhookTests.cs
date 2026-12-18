@@ -39,6 +39,9 @@ namespace Bandwidth.Standard.Test.Unit.Model
                 accountId: "accountId",
                 phoneNumber: "phoneNumber",
                 status: TfvCallbackStatusEnum.VERIFIED,
+                decisionSource: DecisionSourceEnum.BANDWIDTH,
+                verificationStatus: VerificationStatusEnum.VERIFIED,
+                submissionStatus: SubmissionStatusEnum.APPROVED,
                 internalTicketNumber: "internalTicketNumber",
                 blocked: true,
                 blockedReason: "blockedReason"
@@ -87,6 +90,36 @@ namespace Bandwidth.Standard.Test.Unit.Model
         {
             Assert.IsType<TfvCallbackStatusEnum>(instance.Status);
             Assert.Equal(TfvCallbackStatusEnum.VERIFIED, instance.Status);
+        }
+
+        /// <summary>
+        /// Test the property 'DecisionSource'
+        /// </summary>
+        [Fact]
+        public void DecisionSourceTest()
+        {
+            Assert.IsType<DecisionSourceEnum>(instance.DecisionSource);
+            Assert.Equal(DecisionSourceEnum.BANDWIDTH, instance.DecisionSource);
+        }
+
+        /// <summary>
+        /// Test the property 'VerificationStatus'
+        /// </summary>
+        [Fact]
+        public void VerificationStatusTest()
+        {
+            Assert.IsType<VerificationStatusEnum>(instance.VerificationStatus);
+            Assert.Equal(VerificationStatusEnum.VERIFIED, instance.VerificationStatus);
+        }
+
+        /// <summary>
+        /// Test the property 'SubmissionStatus'
+        /// </summary>
+        [Fact]
+        public void SubmissionStatusTest()
+        {
+            Assert.IsType<SubmissionStatusEnum>(instance.SubmissionStatus);
+            Assert.Equal(SubmissionStatusEnum.APPROVED, instance.SubmissionStatus);
         }
 
         /// <summary>
