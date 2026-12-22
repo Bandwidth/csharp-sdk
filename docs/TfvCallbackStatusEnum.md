@@ -1,4 +1,5 @@
 # Bandwidth.Standard.Model.TfvCallbackStatusEnum
+The status reported by the webhook.  `BW_VETTING_SUCCESS` means the verification submission has passed Bandwidth's vetting. **This value will be sent starting February 2, 2027.**
 
 ## Properties
 
