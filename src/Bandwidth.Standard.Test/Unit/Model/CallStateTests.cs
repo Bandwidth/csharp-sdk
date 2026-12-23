@@ -142,6 +142,16 @@ namespace Bandwidth.Standard.Test.Unit.Model
             Assert.Equal(stirShaken, instance.StirShaken);
         }
         /// <summary>
+        /// Test the property 'RequestedAttestationLevel'
+        /// </summary>
+        [Fact]
+        public void RequestedAttestationLevelTest()
+        {
+            instance.RequestedAttestationLevel = AttestationLevelEnum.A;
+            Assert.IsType<AttestationLevelEnum>(instance.RequestedAttestationLevel);
+            Assert.Equal(AttestationLevelEnum.A, instance.RequestedAttestationLevel);
+        }
+        /// <summary>
         /// Test the property 'Identity'
         /// </summary>
         [Fact]

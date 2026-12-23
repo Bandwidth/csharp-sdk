@@ -145,6 +145,7 @@ namespace Bandwidth.Standard.Test.Unit.Api
             Assert.IsType<CallDirectionEnum>(response.Data.Direction);
             Assert.IsType<string>(response.Data.State);
             Assert.IsType<Dictionary<string, string>>(response.Data.StirShaken);
+            Assert.IsType<AttestationLevelEnum>(response.Data.RequestedAttestationLevel);
             Assert.IsType<string>(response.Data.Identity);
             Assert.IsType<DateTime>(response.Data.EnqueuedTime);
             Assert.IsType<DateTime>(response.Data.StartTime);
@@ -173,6 +174,7 @@ namespace Bandwidth.Standard.Test.Unit.Api
             Assert.IsType<CallDirectionEnum>(response.Data[0].Direction);
             Assert.IsType<string>(response.Data[0].State);
             Assert.IsType<Dictionary<string, string>>(response.Data[0].StirShaken);
+            Assert.IsType<AttestationLevelEnum>(response.Data[0].RequestedAttestationLevel);
             Assert.IsType<string>(response.Data[0].Identity);
             Assert.IsType<DateTime>(response.Data[0].EnqueuedTime);
             Assert.IsType<DateTime>(response.Data[0].StartTime);

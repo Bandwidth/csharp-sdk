@@ -46,7 +46,10 @@ namespace Bandwidth.Standard.Test.Unit.Model
         public void TfvStatusEnumInstanceTest()
         {
             Assert.IsType<TfvStatusEnum>(instance);
-
+            Assert.Equal("VERIFIED", TfvStatusEnum.VERIFIED.ToString());
+            Assert.Equal("UNVERIFIED", TfvStatusEnum.UNVERIFIED.ToString());
+            Assert.Equal("PENDING", TfvStatusEnum.PENDING.ToString());
+            Assert.Equal("BWVETTINGSUCCESS", TfvStatusEnum.BWVETTINGSUCCESS.ToString());
         }
     }
 }
