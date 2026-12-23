@@ -11456,6 +11456,7 @@ components:
         startTime: 2022-06-16T13:15:07.16Z
         to: "+19195551234"
         state: disconnected
+        requestedAttestationLevel: A
         endTime: 2022-06-16T13:15:18.314Z
         errorId: errorId
         applicationId: 04e88489-df02-4e34-a0ee-27a91849555f
@@ -11521,11 +11522,22 @@ components:
             originatingId: abc123
           nullable: true
           type: object
+        requestedAttestationLevel:
+          allOf:
+          - $ref: '#/components/schemas/attestationLevelEnum'
+          description: |-
+            The `requestedAttestationLevel` provided in the Create Call request or the
+            [`<Transfer>`](/docs/voice/bxml/transfer) verb that created this call, if any. This is the level you
+            requested, which can differ from the level the call is ultimately signed with.
+          example: A
+          nullable: true
         identity:
           description: |-
-            The value of the `Identity` header from the inbound invite
-            request. Only present for inbound calls and if the account is configured
-            to forward this header.
+            The `Identity` header value associated with the call.
+            For inbound calls, this is the value of the `Identity` header from the inbound invite
+            request, present only if the account is configured to forward this header.
+            For outbound calls, this is the `identity` value provided in the Create Call request or the
+            [`<Transfer>`](/docs/voice/bxml/transfer) verb that created this call, if any.
           example: eyJhbGciOiJFUzI1NiIsInBwdCI6InNoYWtlbiIsInR5cCI6InBhc3Nwb3J0IiwieDV1IjoiaHR0cHM6Ly9idy1zaGFrZW4tY2VydC1wdWIuczMuYW1hem9uYXdzLmNvbS9iYW5kd2lkdGgtc2hha2VuLWNlcnRfMjAyMzA3MTYucGVtIn0.eyJhdHRlc3QiOiJBIiwiZGVzdCI6eyJ0biI6WyIxOTg0MjgyMDI4MCJdfSwiaWF0IjoxNjU2NTM0MzM2LCJvcmlnIjp7InRuIjoiMTkxOTQ0NDI2ODMifSwib3JpZ2lkIjoiNDk0NTlhOGEtNDJmNi0zNTFjLTkzNjEtYWRmNTdhOWUwOGNhIn0.56un9sRw_uH-sbJvnUsqdevlVxbOVjn8MVlGTlBMicjaZuRRwxfiNp-C9zYCMKTTCbc-QdYPN05F61XNVN4D3w;info=<https://bw-shaken-cert-pub.s3.amazonaws.com/bandwidth-shaken-cert_20230716.pem>;alg=ES256;ppt=shaken
           nullable: true
           type: string
@@ -15320,9 +15332,14 @@ components:
         type: string
       type: array
     tfvCallbackStatusEnum:
+      description: |-
+        The status reported by the webhook.
+
+        `BW_VETTING_SUCCESS` means the verification submission has passed Bandwidth's vetting. **This value will be sent starting February 2, 2027.**
       enum:
       - VERIFIED
       - UNVERIFIED
+      - BW_VETTING_SUCCESS
       example: VERIFIED
       type: string
     tfvUnverifiedStatus:
@@ -15369,7 +15386,7 @@ components:
 
         Nothing else changes this field. For example, a verified number with a new submission in progress has `verificationStatus` `VERIFIED` and `submissionStatus` `PENDING`. A verified number whose new submission was rejected has `VERIFIED` and `REJECTED` if the rejection came from Bandwidth's review, or while the submission still qualifies for resubmission.
 
-        The existing `status` field is unchanged and is still returned.
+        The existing `status` field is still returned.
 
         This field is `null` or omitted if it has no value.
 
@@ -15391,7 +15408,7 @@ components:
 
         A pending submission does not change `verificationStatus`, and a rejected one does not always change it. A verified number can have `verificationStatus` `VERIFIED` with `submissionStatus` `PENDING`, or with `REJECTED` if the rejection came from Bandwidth's review or while the submission still qualifies for resubmission. See `verificationStatus`.
 
-        The existing `status` field is unchanged and is still returned.
+        The existing `status` field is still returned.
 
         This field is `null` or omitted if it has no value.
 
@@ -15632,7 +15649,7 @@ components:
         productionMessageContent:
           description: Example of message content.
           example: Production message content
-          maxLength: 500
+          maxLength: 1000
           minLength: 0
           nullable: false
           type: string
@@ -15773,7 +15790,7 @@ components:
         productionMessageContent:
           description: Example of message content.
           example: Production message content
-          maxLength: 500
+          maxLength: 1000
           minLength: 0
           nullable: false
           type: string
@@ -16332,7 +16349,7 @@ components:
     productionMessageContent:
       description: Example of message content.
       example: Production message content
-      maxLength: 500
+      maxLength: 1000
       minLength: 0
       nullable: false
       type: string
@@ -16753,7 +16770,7 @@ components:
         productionMessageContent:
           description: Example of message content.
           example: Production message content
-          maxLength: 500
+          maxLength: 1000
           minLength: 0
           nullable: false
           type: string
@@ -16834,10 +16851,15 @@ components:
           $ref: '#/components/schemas/businessEntityTypeEnum'
       type: object
     tfvStatusEnum:
+      description: |-
+        The status of the toll-free verification.
+
+        `BW_VETTING_SUCCESS` means the verification submission has passed Bandwidth's vetting. **This value will be returned starting February 2, 2027.**
       enum:
       - VERIFIED
       - UNVERIFIED
       - PENDING
+      - BW_VETTING_SUCCESS
       example: VERIFIED
       type: string
     sharedSecretKey:

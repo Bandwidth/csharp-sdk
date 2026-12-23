@@ -38,6 +38,13 @@ namespace Bandwidth.Standard.Model
         /// </summary>
         [DataMember(Name = "direction", EmitDefaultValue = false)]
         public CallDirectionEnum? Direction { get; set; }
+
+        /// <summary>
+        /// The &#x60;requestedAttestationLevel&#x60; provided in the Create Call request or the [&#x60;&lt;Transfer&gt;&#x60;](/docs/voice/bxml/transfer) verb that created this call, if any. This is the level you requested, which can differ from the level the call is ultimately signed with.
+        /// </summary>
+        /// <value>The &#x60;requestedAttestationLevel&#x60; provided in the Create Call request or the [&#x60;&lt;Transfer&gt;&#x60;](/docs/voice/bxml/transfer) verb that created this call, if any. This is the level you requested, which can differ from the level the call is ultimately signed with.</value>
+        [DataMember(Name = "requestedAttestationLevel", EmitDefaultValue = true)]
+        public AttestationLevelEnum? RequestedAttestationLevel { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="CallState" /> class.
         /// </summary>
@@ -50,7 +57,8 @@ namespace Bandwidth.Standard.Model
         /// <param name="direction">direction.</param>
         /// <param name="state">The current state of the call. Current possible values are &#x60;queued&#x60;, &#x60;initiated&#x60;, &#x60;answered&#x60; and &#x60;disconnected&#x60;. Additional states may be added in the future, so your application must be tolerant of unknown values..</param>
         /// <param name="stirShaken">For inbound calls, the Bandwidth STIR/SHAKEN implementation will verify the information provided in the inbound invite request &#x60;Identity&#x60; header. The verification status is stored in the call state &#x60;stirShaken&#x60; property as follows.  | Property          | Description | |:- -- -- -- -- -- -- -- -- -|:- -- -- -- -- -- -| | verstat | (optional) The verification status indicating whether the verification was successful or not. Possible values are &#x60;TN-Validation-Passed&#x60; or &#x60;TN-Validation-Failed&#x60;. | | attestationIndicator | (optional) The attestation level verified by Bandwidth. Possible values are &#x60;A&#x60; (full), &#x60;B&#x60; (partial) or &#x60;C&#x60; (gateway). | | originatingId | (optional) A unique origination identifier. |  Note that these are common properties but that the &#x60;stirShaken&#x60; object is free form and can contain other key-value pairs.  More information: [Understanding STIR/SHAKEN](https://www.bandwidth.com/regulations/stir-shaken)..</param>
-        /// <param name="identity">The value of the &#x60;Identity&#x60; header from the inbound invite request. Only present for inbound calls and if the account is configured to forward this header..</param>
+        /// <param name="requestedAttestationLevel">The &#x60;requestedAttestationLevel&#x60; provided in the Create Call request or the [&#x60;&lt;Transfer&gt;&#x60;](/docs/voice/bxml/transfer) verb that created this call, if any. This is the level you requested, which can differ from the level the call is ultimately signed with..</param>
+        /// <param name="identity">The &#x60;Identity&#x60; header value associated with the call. For inbound calls, this is the value of the &#x60;Identity&#x60; header from the inbound invite request, present only if the account is configured to forward this header. For outbound calls, this is the &#x60;identity&#x60; value provided in the Create Call request or the [&#x60;&lt;Transfer&gt;&#x60;](/docs/voice/bxml/transfer) verb that created this call, if any..</param>
         /// <param name="enqueuedTime">The time this call was placed in queue..</param>
         /// <param name="startTime">The time the call was initiated, in ISO 8601 format. &#x60;null&#x60; if the call is still in your queue..</param>
         /// <param name="answerTime">Populated once the call has been answered, with the time in ISO 8601 format..</param>
@@ -59,7 +67,7 @@ namespace Bandwidth.Standard.Model
         /// <param name="errorMessage">Populated only if the call ended with an error, with text explaining the reason..</param>
         /// <param name="errorId">Populated only if the call ended with an error, with a Bandwidth internal id that references the error event..</param>
         /// <param name="lastUpdate">The last time the call had a state update, in ISO 8601 format..</param>
-        public CallState(string applicationId = default(string), string accountId = default(string), string callId = default(string), string parentCallId = default(string), string to = default(string), string from = default(string), CallDirectionEnum? direction = default(CallDirectionEnum?), string state = default(string), Dictionary<string, string> stirShaken = default(Dictionary<string, string>), string identity = default(string), DateTime? enqueuedTime = default(DateTime?), DateTime? startTime = default(DateTime?), DateTime? answerTime = default(DateTime?), DateTime? endTime = default(DateTime?), string disconnectCause = default(string), string errorMessage = default(string), string errorId = default(string), DateTime lastUpdate = default(DateTime))
+        public CallState(string applicationId = default(string), string accountId = default(string), string callId = default(string), string parentCallId = default(string), string to = default(string), string from = default(string), CallDirectionEnum? direction = default(CallDirectionEnum?), string state = default(string), Dictionary<string, string> stirShaken = default(Dictionary<string, string>), AttestationLevelEnum? requestedAttestationLevel = default(AttestationLevelEnum?), string identity = default(string), DateTime? enqueuedTime = default(DateTime?), DateTime? startTime = default(DateTime?), DateTime? answerTime = default(DateTime?), DateTime? endTime = default(DateTime?), string disconnectCause = default(string), string errorMessage = default(string), string errorId = default(string), DateTime lastUpdate = default(DateTime))
         {
             this.ApplicationId = applicationId;
             this.AccountId = accountId;
@@ -70,6 +78,7 @@ namespace Bandwidth.Standard.Model
             this.Direction = direction;
             this.State = state;
             this.StirShaken = stirShaken;
+            this.RequestedAttestationLevel = requestedAttestationLevel;
             this.Identity = identity;
             this.EnqueuedTime = enqueuedTime;
             this.StartTime = startTime;
@@ -146,9 +155,9 @@ namespace Bandwidth.Standard.Model
         public Dictionary<string, string> StirShaken { get; set; }
 
         /// <summary>
-        /// The value of the &#x60;Identity&#x60; header from the inbound invite request. Only present for inbound calls and if the account is configured to forward this header.
+        /// The &#x60;Identity&#x60; header value associated with the call. For inbound calls, this is the value of the &#x60;Identity&#x60; header from the inbound invite request, present only if the account is configured to forward this header. For outbound calls, this is the &#x60;identity&#x60; value provided in the Create Call request or the [&#x60;&lt;Transfer&gt;&#x60;](/docs/voice/bxml/transfer) verb that created this call, if any.
         /// </summary>
-        /// <value>The value of the &#x60;Identity&#x60; header from the inbound invite request. Only present for inbound calls and if the account is configured to forward this header.</value>
+        /// <value>The &#x60;Identity&#x60; header value associated with the call. For inbound calls, this is the value of the &#x60;Identity&#x60; header from the inbound invite request, present only if the account is configured to forward this header. For outbound calls, this is the &#x60;identity&#x60; value provided in the Create Call request or the [&#x60;&lt;Transfer&gt;&#x60;](/docs/voice/bxml/transfer) verb that created this call, if any.</value>
         /// <example>eyJhbGciOiJFUzI1NiIsInBwdCI6InNoYWtlbiIsInR5cCI6InBhc3Nwb3J0IiwieDV1IjoiaHR0cHM6Ly9idy1zaGFrZW4tY2VydC1wdWIuczMuYW1hem9uYXdzLmNvbS9iYW5kd2lkdGgtc2hha2VuLWNlcnRfMjAyMzA3MTYucGVtIn0.eyJhdHRlc3QiOiJBIiwiZGVzdCI6eyJ0biI6WyIxOTg0MjgyMDI4MCJdfSwiaWF0IjoxNjU2NTM0MzM2LCJvcmlnIjp7InRuIjoiMTkxOTQ0NDI2ODMifSwib3JpZ2lkIjoiNDk0NTlhOGEtNDJmNi0zNTFjLTkzNjEtYWRmNTdhOWUwOGNhIn0.56un9sRw_uH-sbJvnUsqdevlVxbOVjn8MVlGTlBMicjaZuRRwxfiNp-C9zYCMKTTCbc-QdYPN05F61XNVN4D3w;info&#x3D;&lt;https://bw-shaken-cert-pub.s3.amazonaws.com/bandwidth-shaken-cert_20230716.pem&gt;;alg&#x3D;ES256;ppt&#x3D;shaken</example>
         [DataMember(Name = "identity", EmitDefaultValue = true)]
         public string Identity { get; set; }
@@ -231,6 +240,7 @@ namespace Bandwidth.Standard.Model
             sb.Append("  Direction: ").Append(Direction).Append("\n");
             sb.Append("  State: ").Append(State).Append("\n");
             sb.Append("  StirShaken: ").Append(StirShaken).Append("\n");
+            sb.Append("  RequestedAttestationLevel: ").Append(RequestedAttestationLevel).Append("\n");
             sb.Append("  Identity: ").Append(Identity).Append("\n");
             sb.Append("  EnqueuedTime: ").Append(EnqueuedTime).Append("\n");
             sb.Append("  StartTime: ").Append(StartTime).Append("\n");

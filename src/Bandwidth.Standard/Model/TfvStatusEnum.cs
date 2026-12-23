@@ -27,8 +27,9 @@ using OpenAPIDateConverter = Bandwidth.Standard.Client.OpenAPIDateConverter;
 namespace Bandwidth.Standard.Model
 {
     /// <summary>
-    /// Defines tfvStatusEnum
+    /// The status of the toll-free verification.  &#x60;BW_VETTING_SUCCESS&#x60; means the verification submission has passed Bandwidth&#39;s vetting. **This value will be returned starting February 2, 2027.**
     /// </summary>
+    /// <value>The status of the toll-free verification.  &#x60;BW_VETTING_SUCCESS&#x60; means the verification submission has passed Bandwidth&#39;s vetting. **This value will be returned starting February 2, 2027.**</value>
     [JsonConverter(typeof(StringEnumConverter))]
     public enum TfvStatusEnum
     {
@@ -48,7 +49,13 @@ namespace Bandwidth.Standard.Model
         /// Enum PENDING for value: PENDING
         /// </summary>
         [EnumMember(Value = "PENDING")]
-        PENDING = 3
+        PENDING = 3,
+
+        /// <summary>
+        /// Enum BWVETTINGSUCCESS for value: BW_VETTING_SUCCESS
+        /// </summary>
+        [EnumMember(Value = "BW_VETTING_SUCCESS")]
+        BWVETTINGSUCCESS = 4
     }
 
 }

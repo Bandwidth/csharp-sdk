@@ -270,9 +270,9 @@ namespace Bandwidth.Standard.Model
             }
 
             // ProductionMessageContent (string) maxLength
-            if (this.ProductionMessageContent != null && this.ProductionMessageContent.Length > 500)
+            if (this.ProductionMessageContent != null && this.ProductionMessageContent.Length > 1000)
             {
-                yield return new ValidationResult("Invalid value for ProductionMessageContent, length must be less than 500.", new [] { "ProductionMessageContent" });
+                yield return new ValidationResult("Invalid value for ProductionMessageContent, length must be less than 1000.", new [] { "ProductionMessageContent" });
             }
 
             // ProductionMessageContent (string) minLength

@@ -48,6 +48,7 @@ namespace Bandwidth.Standard.Test.Unit.Model
             Assert.IsType<TfvCallbackStatusEnum>(instance);
             Assert.Equal("VERIFIED", TfvCallbackStatusEnum.VERIFIED.ToString());
             Assert.Equal("UNVERIFIED", TfvCallbackStatusEnum.UNVERIFIED.ToString());
+            Assert.Equal("BWVETTINGSUCCESS", TfvCallbackStatusEnum.BWVETTINGSUCCESS.ToString());
         }
     }
 }
