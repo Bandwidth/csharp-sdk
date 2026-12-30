@@ -50,6 +50,7 @@ namespace Bandwidth.Standard.Test.Unit.Model
             Assert.Equal("APPROVED", SubmissionStatusEnum.APPROVED.ToString());
             Assert.Equal("REJECTED", SubmissionStatusEnum.REJECTED.ToString());
             Assert.Equal("BWVETTINGSUCCESS", SubmissionStatusEnum.BWVETTINGSUCCESS.ToString());
+            Assert.Equal("PARTNERREVIEW", SubmissionStatusEnum.PARTNERREVIEW.ToString());
         }
     }
 }
